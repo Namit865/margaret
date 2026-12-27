@@ -1,0 +1,80 @@
+/* Margaret's room and her front door. The drawings are in room.svg, and margaret.js puts them on the page.
+   Every class here starts with "room" or "door", so nothing clashes with the page's own styles. */
+
+/* The stage fills the box it is given, whatever size that is. */
+.room-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;   /* lets us measure in cqw below: 1cqw is 1% of the stage's width */
+  perspective: 160cqw;    /* how far away the viewer stands. It makes the door's far edge look smaller as it swings */
+  background: #CFE0D8;
+}
+
+.room-stage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.door-leaf {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;   /* the hinge */
+}
+
+/* The knocker's ring is flattened from its top edge when it lifts. See knockOnDoor(). */
+#door-knocker-ring {
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+/* Breathing: she rises by about 3 of the picture's 760 units, from her lap upwards. */
+#margaret-breath {
+  transform-box: view-box;
+  transform-origin: 380px 640px;
+  animation: room-breathe 4.6s ease-in-out infinite;
+}
+
+@keyframes room-breathe {
+  0%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(1.006); }
+}
+
+/* Blinking: each eye closes for a moment, at uneven times, because regular blinks look like a machine. */
+.room-blink {
+  transform-box: fill-box;
+  transform-origin: 50% 58%;
+  animation: room-blink 13s linear infinite;
+}
+
+@keyframes room-blink {
+  0%, 21%, 22.6%, 57%, 58.6%, 60.5%, 62%, 100% { transform: scaleY(1); }
+  21.7%, 57.7%, 61.2% { transform: scaleY(0.07); }
+}
+
+/* Her hands. margaret.js writes her reason and her mood on the picture, as data-reason="hip" data-mood="unsure".
+
+   If her hip is the reason, she rubs it while she is unsure. Her arm is hinged at the shoulder: 2 seconds down along
+   her hip and 2 seconds back ("alternate"). In another mood it is "paused" where it is, so nothing jumps. */
+[data-reason="hip"] #margaret-rubbing-arm {
+  transform-box: view-box;
+  transform-origin: 276px 462px;
+  animation: room-rub 2s ease-in-out infinite alternate paused;
+}
+[data-reason="hip"][data-mood="unsure"] #margaret-rubbing-arm { animation-play-state: running; }
+
+@keyframes room-rub {
+  to { transform: rotate(-1.2deg) scaleY(1.035); }
+}
+
+/* If washing is the reason, the fingers of her right hand rest on her wedding ring when she is settled. For that her
+   right hand must be in front of her left hand, so room.svg has a copy of it there, which we can't see until then.
+   It appears when the hands have almost stopped moving (after 0.55s), and goes before they move away. */
+#margaret-right-hand-in-front { opacity: 0; transition: opacity 0.25s; }
+[data-reason="washed"][data-mood="settled"] #margaret-right-hand-in-front { opacity: 1; transition-delay: 0.55s; }
+
+@media (prefers-reduced-motion: reduce) {
+  #margaret-breath, .room-blink, [data-reason] #margaret-rubbing-arm { animation: none; }
+  #margaret-right-hand-in-front { transition: none; }
+}

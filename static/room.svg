@@ -1,0 +1,510 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 760" preserveAspectRatio="xMidYMid slice" role="img"
+     aria-label="Margaret, a woman of 82 with short silver hair and glasses, sits in her armchair. Behind her are a window with a gum tree, and a photo of a man holding a ginger cat.">
+  <!--
+    HOW THIS PICTURE MOVES
+    Every shape is drawn in Margaret's settled mood. If a shape has data-unsure or data-upset as well, that is the
+    same shape in the other mood. margaret.js slides the numbers from one to the other, so all
+    versions must have the same letters in the same order. Only the numbers may differ.
+
+    What her hands do can also depend on a reason: hip, shy or washed. Our page doesn't use this yet. A shape can have
+    a version for one reason in one mood: data-hip-unsure is for when her hip hurts and she is unsure. For each mood margaret.js
+    takes the first of these that the shape has:
+      1. the version for her reason     data-hip-unsure
+      2. the version for every reason   data-unsure
+      3. the settled drawing            d or transform
+
+    Things nearer the front are written later in the file.
+  -->
+  <defs>
+    <linearGradient id="room-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#BFDDE8"/><stop offset="1" stop-color="#F3F1DD"/>
+    </linearGradient>
+    <clipPath id="room-window-hole"><rect x="66" y="86" width="136" height="214"/></clipPath>
+    <clipPath id="room-photo-hole"><rect x="567" y="121" width="112" height="146"/></clipPath>
+    <clipPath id="margaret-left-eye-hole">
+      <path d="M -15,2 C -10,-9 6,-10 14,1 C 8,8 -7,9 -15,2 Z"
+            data-unsure="M -15,2 C -10,-6 6,-7 14,1 C 8,8 -7,9 -15,2 Z"
+            data-upset="M -15,1 C -10,-8 6,-7 14,3 C 8,7 -7,8 -15,1 Z"/>
+    </clipPath>
+    <clipPath id="margaret-right-eye-hole">
+      <path d="M 15,2 C 10,-9 -6,-10 -14,1 C -8,8 7,9 15,2 Z"
+            data-unsure="M 15,2 C 10,-6 -6,-7 -14,1 C -8,8 7,9 15,2 Z"
+            data-upset="M 15,1 C 10,-8 -6,-7 -14,3 C -8,7 7,8 15,1 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- ============ THE ROOM ============ -->
+  <g id="room-wall">
+    <rect width="760" height="760" fill="#CFE0D8"/>
+    <rect y="548" width="760" height="212" fill="#BDD2C8"/>
+    <rect y="540" width="760" height="9" fill="#E4EEE9"/>
+    <rect y="549" width="760" height="3" fill="#A9C1B6"/>
+  </g>
+
+  <g id="room-window">
+    <rect x="54" y="74" width="160" height="238" fill="#F4F6F1"/>
+    <g id="room-garden" clip-path="url(#room-window-hole)">
+      <rect x="66" y="86" width="136" height="214" fill="url(#room-sky)"/>
+      <path d="M 60,236 C 90,214 120,226 150,218 C 176,212 196,222 210,216 L 210,310 L 60,310 Z" fill="#A9C39B"/>
+      <path d="M 60,262 C 100,248 160,254 210,246 L 210,310 L 60,310 Z" fill="#8BAE7E"/>
+      <!-- the gum tree: a pale trunk and loose clumps of grey-green leaves -->
+      <path d="M 116,300 C 122,262 116,232 124,196 C 128,176 122,160 112,142 L 118,140 C 126,152 130,160 132,170 C 136,154 146,142 158,132 L 163,137 C 148,152 140,172 138,198 C 134,234 138,264 142,300 Z" fill="#EFE6DA"/>
+      <path d="M 132,300 C 130,262 132,232 135,198 C 137,182 142,166 150,152 C 144,172 140,184 138,198 C 134,234 138,264 142,300 Z" fill="#CDBBA8"/>
+      <g fill="#7E9F83">
+        <path d="M 74,136 C 70,112 92,96 112,102 C 128,98 138,112 134,126 C 132,146 112,152 100,148 C 88,154 76,148 74,136 Z"/>
+        <path d="M 138,124 C 134,102 156,90 174,98 C 194,98 202,116 194,130 C 190,146 172,150 160,144 C 148,146 140,136 138,124 Z"/>
+      </g>
+      <g fill="#97B596">
+        <path d="M 96,112 C 100,92 126,86 142,96 C 158,96 162,112 152,120 C 142,132 122,130 114,124 C 104,126 96,120 96,112 Z"/>
+        <path d="M 78,146 C 84,138 96,140 98,148 C 100,158 92,168 86,172 C 80,164 76,154 78,146 Z"/>
+        <path d="M 170,138 C 178,132 190,136 190,146 C 190,158 182,166 176,170 C 170,160 166,148 170,138 Z"/>
+      </g>
+      <g fill="#E9A9A0"><circle cx="82" cy="270" r="5"/><circle cx="95" cy="277" r="4"/><circle cx="178" cy="266" r="5"/><circle cx="190" cy="274" r="4"/></g>
+      <g fill="#F2D8A0"><circle cx="88" cy="284" r="4"/><circle cx="168" cy="277" r="4"/></g>
+    </g>
+    <path d="M 134,86 V 300 M 66,184 H 202" stroke="#F4F6F1" stroke-width="7"/>
+    <rect x="66" y="86" width="136" height="214" fill="none" stroke="#C9D3CC" stroke-width="2"/>
+    <rect x="44" y="306" width="180" height="13" fill="#FBFCFA"/>
+    <rect x="44" y="319" width="180" height="4" fill="#A9C1B6"/>
+  </g>
+
+  <g id="room-curtains">
+    <rect x="14" y="54" width="230" height="7" rx="3.5" fill="#8A6A3A"/>
+    <path d="M 22,60 H 82 C 80,150 88,260 72,392 H 16 C 24,280 18,160 22,60 Z" fill="#CDAE62"/>
+    <path d="M 40,62 C 42,180 36,290 34,390 M 60,62 C 62,180 58,290 54,390" stroke="#B4944A" stroke-width="4" fill="none"/>
+    <path d="M 186,60 H 238 C 242,160 236,280 244,392 H 194 C 180,260 188,150 186,60 Z" fill="#CDAE62"/>
+    <path d="M 204,62 C 202,180 208,290 210,390 M 222,62 C 222,180 224,290 228,390" stroke="#B4944A" stroke-width="4" fill="none"/>
+  </g>
+
+  <g id="room-photo-of-frank-and-biscuit">
+    <rect x="557" y="112" width="136" height="170" fill="#A9C1B6"/>
+    <rect x="553" y="107" width="140" height="174" fill="#7A5230"/>
+    <rect x="558" y="112" width="130" height="164" fill="#A87C48"/>
+    <rect x="563" y="117" width="120" height="154" fill="#FBF8EF"/>
+    <g clip-path="url(#room-photo-hole)">
+      <rect x="567" y="121" width="112" height="146" fill="#A9CBD6"/>
+      <path d="M 567,190 C 590,180 650,184 679,176 V 267 H 567 Z" fill="#9DBB8C"/>
+      <!-- Frank -->
+      <path d="M 574,270 C 572,226 588,212 610,206 L 636,206 C 660,212 676,226 674,270 Z" fill="#F6F1E4"/>
+      <path d="M 612,190 H 634 V 208 C 628,216 618,216 612,208 Z" fill="#D9A07C"/>
+      <circle cx="598" cy="172" r="5" fill="#D9A07C"/><circle cx="648" cy="172" r="5" fill="#D9A07C"/>
+      <path d="M 598,164 C 598,136 648,136 648,164 C 650,188 638,201 623,201 C 608,201 596,188 598,164 Z" fill="#E8B794"/>
+      <path d="M 597,170 C 590,146 604,130 624,131 C 644,130 656,146 649,170 C 647,158 642,150 636,147 C 624,152 610,150 604,150 C 599,156 598,162 597,170 Z" fill="#E9E9E4"/>
+      <path d="M 607,162 C 610,159 614,159 617,162 M 629,162 C 632,159 636,159 639,162" stroke="#8D8478" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <circle cx="612" cy="168" r="2.3" fill="#3B2B25"/><circle cx="634" cy="168" r="2.3" fill="#3B2B25"/>
+      <path d="M 623,168 C 625,174 627,177 622,178" stroke="#B97F5E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M 610,183 C 616,191 630,191 636,183" stroke="#9C4F42" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M 610,206 L 622,218 L 612,226 L 603,209 Z M 636,206 L 624,218 L 634,226 L 643,209 Z" fill="#DDD6C4"/>
+      <!-- Biscuit, held against his chest -->
+      <path d="M 592,270 C 588,244 598,228 620,226 C 646,226 658,242 656,270 Z" fill="#DE8A3C"/>
+      <path d="M 612,270 C 610,252 614,240 622,240 C 632,240 636,254 634,270 Z" fill="#FBE9D0"/>
+      <path d="M 640,234 C 646,238 650,243 652,249 M 642,246 C 647,249 651,253 654,259" stroke="#B9651F" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <path d="M 599,226 L 597,205 L 611,213 C 617,211 625,211 631,213 L 645,205 L 643,226 C 643,240 633,247 621,247 C 609,247 599,240 599,226 Z" fill="#E8984A"/>
+      <path d="M 601,216 L 600,209 L 607,213 Z M 641,216 L 642,209 L 635,213 Z" fill="#F3B9A0"/>
+      <path d="M 621,212 V 220 M 614,213 L 615,219 M 628,213 L 627,219" stroke="#B9651F" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 612,236 C 612,230 630,230 630,236 C 630,243 625,245 621,245 C 617,245 612,243 612,236 Z" fill="#FBE9D0"/>
+      <ellipse cx="611" cy="226" rx="3" ry="3.6" fill="#4C7A3E"/><ellipse cx="631" cy="226" rx="3" ry="3.6" fill="#4C7A3E"/>
+      <ellipse cx="611" cy="226" rx="1.1" ry="3.2" fill="#1E1A16"/><ellipse cx="631" cy="226" rx="1.1" ry="3.2" fill="#1E1A16"/>
+      <path d="M 618.5,232 H 623.5 L 621,235 Z" fill="#B5605A"/>
+      <!-- his arm goes round the cat -->
+      <path d="M 674,247 C 664,262 650,262 634,259" stroke="#CFC5AC" stroke-width="19" fill="none"/>
+      <path d="M 676,246 C 664,262 650,262 633,259" stroke="#F6F1E4" stroke-width="15" fill="none"/>
+      <path d="M 636,259 C 628,256 620,256 615,259" stroke="#E8B794" stroke-width="10" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- ============ HER CHAIR, the part behind her ============ -->
+  <g id="room-chair-back">
+    <path d="M 252,146 C 218,140 206,186 211,250 C 215,330 194,392 178,462 C 166,514 156,580 156,720 L 604,720 C 604,580 594,514 582,462 C 566,392 545,330 549,250 C 554,186 542,140 508,146 Z" fill="#2E6E6A"/>
+    <path d="M 246,700 L 238,190 C 236,126 296,98 380,96 C 464,98 524,126 522,190 L 514,700 Z" fill="#397F79"/>
+    <path d="M 262,700 L 256,196 C 256,142 308,116 380,114 C 452,116 504,142 504,196 L 498,700 Z" fill="#2A6562"/>
+    <path d="M 246,700 L 238,190 C 236,126 296,98 380,96 C 464,98 524,126 522,190 L 514,700" fill="none" stroke="#1F4F4C" stroke-width="3"/>
+  </g>
+
+  <!-- ============ MARGARET ============ -->
+  <g id="margaret">
+  <path id="margaret-skirt" d="M 226,660 C 238,596 522,596 534,660 L 556,760 L 204,760 Z" fill="#56647C"
+        data-upset="M 226,660 C 238,596 522,588 534,650 L 556,760 L 204,760 Z"/>
+  <path d="M 372,672 C 376,700 374,730 370,760" stroke="#44516A" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+  <g id="margaret-breath">
+  <g id="margaret-lean" transform="rotate(0 380 640)" data-unsure="rotate(1.5 380 640)" data-upset="rotate(-3 380 640)"
+     data-hip-unsure="rotate(3.5 380 640)">
+
+    <g id="margaret-body">
+      <path id="margaret-cardigan" fill="#7B4F8C"
+            d="M 334,388 C 312,402 290,404 270,411 C 246,420 234,448 230,486 C 232,520 240,544 246,560 L 240,640 C 300,662 460,662 520,640 L 514,560 C 520,544 528,520 530,486 C 526,448 514,420 490,411 C 470,404 448,402 426,388 Z"
+            data-unsure="M 334,388 C 312,406 288,411 268,420 C 246,430 234,456 232,490 C 234,522 242,546 248,560 L 240,640 C 300,662 460,662 520,640 L 512,560 C 518,546 526,522 528,490 C 526,456 514,430 492,420 C 472,411 448,406 426,388 Z"
+            data-upset="M 334,388 C 312,396 288,395 268,401 C 244,409 232,438 230,480 C 232,520 240,544 246,560 L 240,640 C 300,662 460,662 520,640 L 514,560 C 520,544 528,520 530,480 C 528,438 516,409 492,401 C 472,395 448,396 426,388 Z"
+            data-hip-settled="M 334,388 C 312,402 290,404 270,411 C 249,418 252,437 241,448 C 231,484 229,540 235,560 L 238,641 C 300,662 460,662 520,640 L 514,560 C 520,544 528,520 530,486 C 526,448 514,420 490,411 C 470,404 448,402 426,388 Z"
+            data-hip-unsure="M 334,388 C 312,406 288,411 268,420 C 248,428 254,447 243,457 C 233,493 229,540 235,560 L 238,651 C 300,662 460,662 520,640 L 512,560 C 518,546 526,522 528,490 C 526,456 514,430 492,420 C 472,411 448,406 426,388 Z"
+            data-hip-upset="M 334,388 C 312,396 288,395 268,401 C 247,408 249,428 238,439 C 228,475 229,540 235,560 L 238,640 C 300,662 460,662 520,640 L 514,560 C 520,544 528,520 530,480 C 528,438 516,409 492,401 C 472,395 448,396 426,388 Z"/>
+      <path id="margaret-blouse" fill="#F6F0E2"
+            d="M 336,392 C 342,440 360,496 380,532 C 400,496 418,440 424,392 L 380,430 Z"
+            data-unsure="M 336,392 C 344,430 362,470 378,496 C 396,470 416,430 424,392 L 380,430 Z"
+            data-shy-unsure="M 336,392 C 344,408 360,426 378,438 C 396,426 414,408 424,392 L 380,430 Z"
+            data-shy-upset="M 336,392 C 344,414 356,438 370,452 C 392,444 414,418 424,392 L 380,432 Z"/>
+      <path id="margaret-blouse-buttons" stroke="#CFC4AC" stroke-width="5" stroke-linecap="round" fill="none"
+            d="M 380,466 L 380,466 M 380,492 L 380,492"
+            data-unsure="M 380,462 L 380,462 M 379,482 L 379,482"
+            data-shy-unsure="M 380,434 L 380,434 M 380,434 L 380,434"
+            data-shy-upset="M 378,440 L 378,440 M 376,444 L 376,444"/>
+      <path id="margaret-cardigan-edges" stroke="#613B70" stroke-width="9" fill="none" stroke-linejoin="round"
+            d="M 333,392 C 338,440 358,500 380,536 L 380,648 M 427,392 C 422,440 402,500 380,536"
+            data-unsure="M 333,392 C 340,432 360,474 378,500 L 380,648 M 427,392 C 420,432 398,474 378,500"
+            data-shy-unsure="M 333,392 C 341,410 358,430 380,444 L 380,648 M 427,392 C 419,410 402,430 380,444"
+            data-shy-upset="M 333,392 C 341,416 354,442 370,458 L 376,648 M 427,392 C 418,420 394,448 370,458"/>
+      <path id="margaret-cardigan-buttons" stroke="#D9C6E0" stroke-width="8" stroke-linecap="round" fill="none"
+            d="M 380,556 L 380,556 M 380,590 L 380,590"
+            data-unsure="M 379,530 L 379,530 M 380,566 L 380,566"
+            data-shy-unsure="M 380,530 L 380,530 M 380,566 L 380,566"
+            data-shy-upset="M 374,540 L 374,540 M 375,570 L 375,570"/>
+      <path id="margaret-neck" fill="#E6BB9F"
+            d="M 348,318 C 350,356 348,376 332,394 L 380,440 L 428,394 C 412,376 410,356 412,318 Z"
+            data-unsure="M 348,326 C 350,360 348,378 332,394 L 380,440 L 428,394 C 412,378 412,360 414,326 Z"
+            data-upset="M 342,318 C 346,356 346,376 332,394 L 380,440 L 428,394 C 414,376 410,356 408,318 Z"/>
+      <path id="margaret-neck-shadow" fill="#D29F80"
+            d="M 348,330 C 362,366 398,366 412,330 L 411,352 C 398,384 362,384 349,352 Z"
+            data-unsure="M 348,340 C 362,376 402,378 414,340 L 412,362 C 402,392 362,390 349,362 Z"
+            data-upset="M 342,330 C 350,362 390,368 408,322 L 410,352 C 396,382 356,380 345,352 Z"/>
+      <path id="margaret-neck-lines" stroke="#CB9979" stroke-width="2" fill="none" stroke-linecap="round"
+            d="M 364,392 C 367,400 370,406 374,412 M 397,390 C 394,400 390,406 386,412"/>
+
+      <g id="margaret-collar" fill="#FFFCF5" stroke="#D8CDB8" stroke-width="2" stroke-linejoin="round">
+        <path d="M 338,376 C 342,398 358,416 380,428 L 350,458 C 334,438 324,412 326,388 Z"
+              data-shy-upset="M 338,376 C 342,396 358,412 379,422 L 348,444 C 334,430 324,410 326,388 Z"/>
+        <path d="M 422,376 C 418,398 402,416 380,428 L 410,458 C 426,438 436,412 434,388 Z"
+              data-shy-upset="M 422,376 C 418,396 402,412 379,422 L 414,444 C 426,430 436,410 434,388 Z"/>
+      </g>
+      <g id="margaret-brooch" transform="translate(437 466)" data-unsure="translate(438 470)" data-shy-unsure="translate(451 432)" data-shy-upset="translate(446 440)">
+        <ellipse rx="11" ry="13" fill="#C9982F"/><ellipse rx="7" ry="9" fill="#F3E9D2"/>
+        <path d="M 0,6 C -1,1 0,-3 2,-6 M 0,1 L -4,-2 M 0,3 L 4,0" stroke="#5E8A6A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Her right arm and hand, on our left. The sleeve is one thick line, with a darker line behind it as its edge.
+         If her hip is the reason, this hand lies on it. room.css moves the whole group below when she rubs it. -->
+    <g id="margaret-rubbing-arm">
+    <g id="margaret-right-arm" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="#613B70" stroke-width="61"
+            d="M 256,512 C 248,534 246,552 252,570 C 262,598 296,610 328,614"
+            data-unsure="M 260,516 C 252,536 250,552 260,568 C 274,590 302,594 334,592"
+            data-hip-settled="M 228,496 C 215,509 204,523 199,540 C 209,545 219,550 227,553"
+            data-hip-unsure="M 227,506 C 213,519 200,533 195,550 C 205,555 214,559 222,562"
+            data-hip-upset="M 229,487 C 217,501 207,516 202,533 C 212,538 223,543 231,546"
+            data-shy-upset="M 254,504 C 246,528 244,550 252,570 C 264,598 302,610 344,606"
+            data-washed-settled="M 256,512 C 248,534 243,550 249,566 C 255,582 264,590 274,594"/>
+      <path stroke="#7B4F8C" stroke-width="56"
+            d="M 274,452 C 250,504 240,540 252,570 C 262,598 296,610 328,614"
+            data-unsure="M 276,462 C 254,508 246,540 260,568 C 274,590 302,594 334,592"
+            data-hip-settled="M 274,452 C 252,478 210,502 199,540 C 209,545 219,550 227,553"
+            data-hip-unsure="M 276,462 C 254,488 206,512 195,550 C 205,555 214,559 222,562"
+            data-hip-upset="M 272,442 C 250,468 213,495 202,533 C 212,538 223,543 231,546"
+            data-shy-upset="M 272,442 C 248,496 238,538 252,570 C 264,598 302,610 344,606"
+            data-washed-settled="M 274,452 C 250,504 237,538 249,566 C 255,582 264,590 274,594"/>
+    </g>
+    <g id="margaret-right-hand" transform="translate(330 616) rotate(10) scale(1.2)"
+       data-unsure="translate(336 594) rotate(6) scale(1.2)"
+       data-hip-settled="translate(248 565) rotate(62) scale(1.1)"
+       data-hip-unsure="translate(244 573) rotate(57.5) scale(1.1)"
+       data-hip-upset="translate(252 558) rotate(67) scale(1.1)"
+       data-shy-upset="translate(346 606) rotate(-4) scale(1.2)"
+       data-washed-settled="translate(281 597) rotate(18) scale(1.2)">
+      <g fill="none" stroke-linecap="round">
+        <path stroke="#C08A6A" stroke-width="13.5" d="M 10,-9 C 22,-22 36,-27 50,-25"
+              data-hip-settled="M 10,-9 C 20,-23 32,-32 45,-33"
+              data-hip-unsure="M 10,-9 C 20,-24 31,-34 44,-37"
+              data-hip-upset="M 10,-9 C 19,-25 29,-36 41,-41"/>
+        <path stroke="#EFC9AF" stroke-width="11" d="M 10,-9 C 22,-22 36,-27 50,-25"
+              data-hip-settled="M 10,-9 C 20,-23 32,-32 45,-33"
+              data-hip-unsure="M 10,-9 C 20,-24 31,-34 44,-37"
+              data-hip-upset="M 10,-9 C 19,-25 29,-36 41,-41"/>
+        <path stroke="#C08A6A" stroke-width="13" d="M 34,-15 C 48,-18 64,-16 76,-9 M 36,-4.5 C 52,-7 70,-4 82,3 M 36,6 C 52,6 68,9 79,15 M 34,16.5 C 46,17 56,20 65,25"
+              data-hip-settled="M 34,-15 C 47,-19 61,-19 73,-14.5 M 36,-4.5 C 52,-7 68,-6 81,-0.5 M 36,6 C 51,6 65,8 78,14 M 34,16.5 C 45,17 55,20 64,26"
+              data-hip-unsure="M 34,-15 C 47,-19 61,-20 74,-18 M 36,-4.5 C 52,-7 68,-7 82,-4 M 36,6 C 52,7 66,9 78,12 M 34,16.5 C 45,18 55,21 64,26"
+              data-hip-upset="M 34,-15 C 46,-20 59,-23 71,-23 M 36,-4.5 C 51,-8 66,-9 80,-7 M 36,6 C 51,7 65,10 77,14 M 34,16.5 C 44,19 53,24 62,30"/>
+        <path stroke="#EFC9AF" stroke-width="9.6" d="M 34,-15 C 48,-18 64,-16 76,-9 M 36,-4.5 C 52,-7 70,-4 82,3 M 36,6 C 52,6 68,9 79,15 M 34,16.5 C 46,17 56,20 65,25"
+              data-hip-settled="M 34,-15 C 47,-19 61,-19 73,-14.5 M 36,-4.5 C 52,-7 68,-6 81,-0.5 M 36,6 C 51,6 65,8 78,14 M 34,16.5 C 45,17 55,20 64,26"
+              data-hip-unsure="M 34,-15 C 47,-19 61,-20 74,-18 M 36,-4.5 C 52,-7 68,-7 82,-4 M 36,6 C 52,7 66,9 78,12 M 34,16.5 C 45,18 55,21 64,26"
+              data-hip-upset="M 34,-15 C 46,-20 59,-23 71,-23 M 36,-4.5 C 51,-8 66,-9 80,-7 M 36,6 C 51,7 65,10 77,14 M 34,16.5 C 44,19 53,24 62,30"/>
+      </g>
+      <path d="M -8,-13 C 6,-17 24,-23 36,-20 C 43,-10 43,12 36,21.5 C 24,23 6,17 -8,14 Z" fill="#EFC9AF"/>
+      <path d="M 14,-5 C 20,-6 26,-7 32,-7 M 14,3 C 20,4 26,5 32,5" stroke="#DDAF93" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path fill="#613B70" d="M -14,-20 L -3,-18 C 0,-7 0,8 -4,20 L -15,21 Z"
+            data-hip-settled="M -21,-15.5 L -10,-18 C -3,-9 2.5,5 3.5,18 L -6.5,23 Z"
+            data-hip-unsure="M -21,-15.5 L -10,-18 C -3,-9 2.5,5 3.5,18 L -6.5,23 Z"
+            data-hip-upset="M -21,-15.5 L -10,-18 C -3,-9 2.5,5 3.5,18 L -6.5,23 Z"/>
+    </g>
+    </g>
+
+    <!-- Her left arm and hand, on our right, with her wedding ring. If she is shy, this hand holds her cardigan closed. -->
+    <g id="margaret-left-arm" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="#613B70" stroke-width="61"
+            d="M 504,512 C 512,534 514,552 508,570 C 498,598 464,610 432,614"
+            data-unsure="M 500,516 C 508,536 510,552 500,566 C 486,586 456,582 420,572"
+            data-hip-settled="M 504,512 C 513,534 518,554 512,571 C 503,596 478,608 450,612"
+            data-hip-unsure="M 504,512 C 513,534 518,554 512,571 C 503,596 478,608 450,612"
+            data-hip-upset="M 504,512 C 513,534 518,554 512,571 C 503,596 478,608 450,612"
+            data-shy-unsure="M 506,514 C 516,536 524,550 514,560 C 496,576 460,538 434,496"
+            data-shy-upset="M 510,504 C 520,530 524,548 512,560 C 494,576 454,548 422,510"
+            data-washed-settled="M 504,512 C 512,534 517,554 512,572 C 503,597 478,612 450,617"/>
+      <path stroke="#7B4F8C" stroke-width="56"
+            d="M 486,452 C 510,504 520,540 508,570 C 498,598 464,610 432,614"
+            data-unsure="M 484,462 C 506,508 514,540 500,566 C 486,586 456,582 420,572"
+            data-hip-settled="M 486,452 C 510,504 522,540 512,571 C 503,596 478,608 450,612"
+            data-hip-unsure="M 486,452 C 510,504 522,540 512,571 C 503,596 478,608 450,612"
+            data-hip-upset="M 486,452 C 510,504 522,540 512,571 C 503,596 478,608 450,612"
+            data-shy-unsure="M 484,462 C 510,508 530,544 514,560 C 496,576 460,538 434,496"
+            data-shy-upset="M 488,442 C 512,496 528,540 512,560 C 494,576 454,548 422,510"
+            data-washed-settled="M 486,452 C 510,504 522,540 512,572 C 503,597 478,612 450,617"/>
+    </g>
+    <g id="margaret-left-hand" transform="translate(430 616) scale(-1.2 1.2) rotate(10)"
+       data-unsure="translate(418 571) scale(-1.2 1.2) rotate(-4)"
+       data-hip-settled="translate(448 614) scale(-1.2 1.2) rotate(12)"
+       data-hip-unsure="translate(448 614) scale(-1.2 1.2) rotate(12)"
+       data-hip-upset="translate(448 614) scale(-1.2 1.2) rotate(12)"
+       data-shy-unsure="translate(431 492) scale(-1.2 1.2) rotate(-50)"
+       data-shy-upset="translate(424 511) scale(-1.2 1.2) rotate(-42)"
+       data-washed-settled="translate(447 619) scale(-1.2 1.2) rotate(5)">
+      <g fill="none" stroke-linecap="round">
+        <path stroke="#C08A6A" stroke-width="13.5" d="M 10,-9 C 22,-22 36,-27 50,-25"
+              data-unsure="M 10,-9 C 20,-22 34,-28 48,-24"
+              data-shy-unsure="M 10,-9 C 20,-24 34,-32 48,-26"
+              data-shy-upset="M 10,-9 C 20,-24 34,-32 48,-26"/>
+        <path stroke="#F0CDB4" stroke-width="11" d="M 10,-9 C 22,-22 36,-27 50,-25"
+              data-unsure="M 10,-9 C 20,-22 34,-28 48,-24"
+              data-shy-unsure="M 10,-9 C 20,-24 34,-32 48,-26"
+              data-shy-upset="M 10,-9 C 20,-24 34,-32 48,-26"/>
+        <path stroke="#C08A6A" stroke-width="13" d="M 34,-15 C 48,-18 64,-16 76,-9 M 36,-4.5 C 52,-7 70,-4 82,3 M 36,6 C 52,6 68,9 79,15 M 34,16.5 C 46,17 56,20 65,25"
+              data-unsure="M 34,-15 C 48,-18 63,-12 70,-1 M 36,-4.5 C 52,-6 67,1 74,12 M 36,6 C 50,6 63,13 69,23 M 34,16.5 C 45,17 54,24 58,32"
+              data-shy-unsure="M 34,-15 C 46,-19 56,-15 56,-7 M 36,-4.5 C 50,-8 60,-3 59,5 M 36,6 C 49,4 58,8 56,16 M 34,16.5 C 44,15 51,20 48,27"
+              data-shy-upset="M 34,-15 C 46,-19 56,-15 56,-7 M 36,-4.5 C 50,-8 60,-3 59,5 M 36,6 C 49,4 58,8 56,16 M 34,16.5 C 44,15 51,20 48,27"/>
+        <path stroke="#F0CDB4" stroke-width="9.6" d="M 34,-15 C 48,-18 64,-16 76,-9 M 36,-4.5 C 52,-7 70,-4 82,3 M 36,6 C 52,6 68,9 79,15 M 34,16.5 C 46,17 56,20 65,25"
+              data-unsure="M 34,-15 C 48,-18 63,-12 70,-1 M 36,-4.5 C 52,-6 67,1 74,12 M 36,6 C 50,6 63,13 69,23 M 34,16.5 C 45,17 54,24 58,32"
+              data-shy-unsure="M 34,-15 C 46,-19 56,-15 56,-7 M 36,-4.5 C 50,-8 60,-3 59,5 M 36,6 C 49,4 58,8 56,16 M 34,16.5 C 44,15 51,20 48,27"
+              data-shy-upset="M 34,-15 C 46,-19 56,-15 56,-7 M 36,-4.5 C 50,-8 60,-3 59,5 M 36,6 C 49,4 58,8 56,16 M 34,16.5 C 44,15 51,20 48,27"/>
+        <path id="margaret-wedding-ring" stroke="#C9982F" stroke-width="4" stroke-linecap="butt" d="M 54,1 L 53,12"
+              data-unsure="M 52,2 L 48,12" data-shy-unsure="M 50,1 L 49,12" data-shy-upset="M 50,1 L 49,12"/>
+      </g>
+      <path d="M -8,-13 C 6,-17 24,-23 36,-20 C 43,-10 43,12 36,21.5 C 24,23 6,17 -8,14 Z" fill="#F0CDB4"/>
+      <path d="M 14,-5 C 20,-6 26,-7 32,-7 M 14,3 C 20,4 26,5 32,5" stroke="#DDAF93" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M -14,-20 L -3,-18 C 0,-7 0,8 -4,20 L -15,21 Z" fill="#613B70"/>
+    </g>
+
+    <!-- Her right hand once more, in front of her left hand this time. room.css shows it only when her fingers rest on her ring. -->
+    <use id="margaret-right-hand-in-front" href="#margaret-right-hand"/>
+
+    <!-- Her head. Here 0,0 is the middle of her face, and it turns around the base of her neck. -->
+    <g id="margaret-head" transform="translate(380 262) rotate(-1.5 0 95)" data-unsure="translate(383 273) rotate(5 0 95)" data-upset="translate(370 258) rotate(-2 0 95)">
+
+      <path id="margaret-hair-back" fill="#A9AFBA"
+            d="M -84,-30 C -94,6 -88,40 -66,50 C -40,58 40,58 66,50 C 88,40 94,6 84,-30 Z"
+            data-upset="M -70,-30 C -76,0 -70,24 -50,34 C -20,52 50,64 78,48 C 100,34 108,0 98,-30 Z"/>
+
+      <g id="margaret-far-ear" transform="translate(-68 14)" data-unsure="translate(-69 12)" data-upset="translate(-50 12)">
+        <path d="M 4,-14 C -8,-16 -11,-4 -8,6 C -6,16 -2,22 4,20 Z" fill="#E6BB9F"/>
+        <circle cx="-3" cy="21" r="5" fill="#FBF8F2" stroke="#C9C2B4" stroke-width="1.2"/>
+      </g>
+
+      <path id="margaret-face" fill="#F0CDB4"
+            d="M -64,-48 C -67,-34 -68,-24 -68,-12 C -69,4 -69,16 -66,30 C -62,54 -46,74 -28,86 C -16,94 16,94 28,86 C 46,74 62,54 66,30 C 69,16 69,4 68,-12 C 68,-24 67,-34 64,-48 C 54,-92 -54,-92 -64,-48 Z"
+            data-upset="M -63,-48 C -64,-36 -61,-26 -60,-14 C -59,-4 -65,6 -64,20 C -62,46 -58,68 -46,82 C -36,93 -10,95 4,88 C 28,78 50,58 57,30 C 62,16 64,4 64,-12 C 66,-24 66,-34 64,-48 C 54,-92 -54,-92 -63,-48 Z"/>
+
+      <g id="margaret-cheeks" fill="#E79F8C" opacity="0.2">
+        <ellipse cx="-42" cy="30" rx="19" ry="14" transform="translate(0 0)" data-unsure="translate(6 8)" data-upset="translate(1 0)"/>
+        <ellipse cx="42" cy="30" rx="19" ry="14" transform="translate(0 0)" data-unsure="translate(4 8)" data-upset="translate(-20 0)"/>
+      </g>
+
+      <!-- the lines of a long life: soft, and never darker than this -->
+      <g id="margaret-lines" stroke="#D3A083" stroke-width="2" fill="none" stroke-linecap="round">
+        <path d="M -19,33 C -27,40 -32,47 -33,55 M 19,33 C 27,40 32,47 33,55"
+              data-unsure="M -12,40 C -20,46 -25,53 -26,62 M 26,40 C 33,46 37,53 38,62"
+              data-upset="M -39,33 C -44,40 -46,47 -45,58 M 0,34 C 8,40 12,48 11,58"/>
+        <path d="M -24,-52 C -10,-55 8,-55 22,-52"
+              data-unsure="M -16,-46 C -4,-50 16,-50 30,-46"
+              data-upset="M -40,-52 C -30,-55 -10,-55 2,-52"/>
+        <path d="M -9,79 C -4,81 4,81 9,79"
+              data-unsure="M -4,83 C 2,85 10,85 14,83"
+              data-upset="M -30,80 C -25,77 -17,77 -12,80"/>
+        <!-- the crease between her brows: it has no length until she is upset -->
+        <path stroke-linecap="butt" d="M -4,-26 L -4,-26 M 4,-26 L 4,-26"
+              data-unsure="M 8,-22 L 8,-17 M 11,-19 L 11,-19"
+              data-upset="M -23,-32 L -22,-24 M -16,-31 L -17,-24"/>
+      </g>
+
+      <g id="margaret-nose">
+        <path fill="#E2B397"
+              d="M 6,-6 C 8,8 11,18 14,26 C 15,34 8,37 1,36 C 7,28 6,10 6,-6 Z"
+              data-unsure="M 13,2 C 16,14 20,24 23,32 C 24,40 16,43 9,42 C 15,34 14,16 13,2 Z"
+              data-upset="M -14,-6 C -12,8 -10,18 -7,26 C -6,34 -14,37 -22,36 C -16,28 -14,10 -14,-6 Z"/>
+        <path stroke="#B5805F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"
+              d="M -13,26 C -13,26 -13,26 -13,26 C -15,33 -8,35 -5,33 C -2,37 3,37 6,33 C 9,35 15,33 13,26"
+              data-unsure="M -4,33 C -4,33 -4,33 -4,33 C -6,40 1,42 4,40 C 7,44 12,44 15,40 C 18,42 24,40 22,33"
+              data-upset="M -31,-8 C -34,6 -42,18 -41,27 C -40,33 -34,34 -30,33 C -26,37 -20,36 -18,33 C -13,34 -8,32 -9,25"/>
+      </g>
+
+      <g id="margaret-left-eye" transform="translate(-31 -4) scale(1 1)" data-unsure="translate(-23 5) scale(0.98 1)" data-upset="translate(-44 -4) scale(0.78 1)">
+        <g class="room-blink">
+          <g clip-path="url(#margaret-left-eye-hole)">
+            <rect x="-16" y="-12" width="32" height="24" fill="#FDFBF7"/>
+            <g transform="translate(0 0)" data-unsure="translate(5 3)" data-upset="translate(-6 -0.5)">
+              <circle cy="-0.5" r="7.6" fill="#4F7887"/><circle cy="-0.5" r="3.6" fill="#1E2A33"/><circle cx="-2.2" cy="-3" r="1.7" fill="#FFFFFF"/>
+            </g>
+          </g>
+          <path d="M -17,3 C -10,-9 6,-10 14,1" data-unsure="M -17,3 C -10,-6 6,-7 14,1" data-upset="M -17,2 C -10,-8 6,-7 14,3"
+                stroke="#6B4A3E" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        </g>
+        <path d="M -14,-7 C -7,-14 5,-14 12,-8 M -9,12 C -3,14 4,14 9,11" stroke="#D3A083" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      </g>
+      <g id="margaret-right-eye" transform="translate(31 -4) scale(1 1)" data-unsure="translate(38 5) scale(0.95 1)" data-upset="translate(10 -4) scale(0.98 1)">
+        <g class="room-blink">
+          <g clip-path="url(#margaret-right-eye-hole)">
+            <rect x="-16" y="-12" width="32" height="24" fill="#FDFBF7"/>
+            <g transform="translate(0 0)" data-unsure="translate(5 3)" data-upset="translate(-6 -0.5)">
+              <circle cy="-0.5" r="7.6" fill="#4F7887"/><circle cy="-0.5" r="3.6" fill="#1E2A33"/><circle cx="-2.2" cy="-3" r="1.7" fill="#FFFFFF"/>
+            </g>
+          </g>
+          <path d="M 17,3 C 10,-9 -6,-10 -14,1" data-unsure="M 17,3 C 10,-6 -6,-7 -14,1" data-upset="M 17,2 C 10,-8 -6,-7 -14,3"
+                stroke="#6B4A3E" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        </g>
+        <path d="M 14,-7 C 7,-14 -5,-14 -12,-8 M 9,12 C 3,14 -4,14 -9,11" stroke="#D3A083" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <path id="margaret-brows" stroke="#8C8790" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"
+            d="M -47,-28 C -40,-35 -28,-36 -17,-32 M 47,-28 C 40,-35 28,-36 17,-32"
+            data-unsure="M -40,-20 C -33,-26 -21,-28 -9,-24 M 53,-21 C 47,-28 35,-30 24,-25"
+            data-upset="M -59,-29 C -53,-34 -43,-33 -33,-27 M 28,-30 C 18,-36 5,-34 -7,-27"/>
+
+      <!-- margaret.js draws these four shapes from a few numbers -->
+      <g id="margaret-mouth" transform="translate(0 57) scale(1 1)" data-unsure="translate(5 63) scale(1 1)" data-upset="translate(-21 57) scale(0.88 1)">
+        <path id="margaret-lips" fill="#C98079" fill-rule="evenodd"/>
+        <path id="margaret-mouth-inside" fill="#6E2F33" stroke="#8E4744" stroke-width="1.8" stroke-linejoin="round"/>
+        <path id="margaret-tongue" fill="#B5605A"/>
+        <path id="margaret-teeth" fill="#FBF7EF"/>
+      </g>
+
+      <!-- the arms of her glasses go back under her hair -->
+      <path id="margaret-glasses-arms" stroke="#5B3A2E" stroke-width="4" fill="none"
+            d="M -56,-14 L -72,-10 M 56,-14 L 72,-10"
+            data-unsure="M -48,-5 L -72,-8 M 62,-5 L 72,-6"
+            data-upset="M -65,-14 L -66,-14 M 36,-14 L 37,-14"/>
+
+      <g id="margaret-near-ear" transform="translate(68 14) scale(1 1)" data-unsure="translate(69 14) scale(1 1)" data-upset="translate(53 8) scale(1.3 1.15)">
+        <path d="M -4,-14 C 8,-16 11,-4 8,6 C 6,16 2,22 -4,20 Z" fill="#F0CDB4"/>
+        <path d="M -1,-8 C 6,-10 7,-2 4,4 C 2,8 1,9 -1,10" stroke="#C99273" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <circle cx="3" cy="21" r="5" fill="#FBF8F2" stroke="#C9C2B4" stroke-width="1.2"/>
+      </g>
+
+      <g id="margaret-hair">
+        <path fill="#DADDE2"
+              d="M -70,22 C -88,28 -98,8 -93,-12 C -104,-30 -100,-58 -85,-74 C -80,-98 -54,-116 -28,-115 C -8,-126 26,-124 44,-112 C 70,-108 88,-88 87,-68 C 101,-50 103,-26 93,-10 C 99,10 88,28 70,22 C 66,16 66,12 68,4 C 72,-14 68,-32 58,-46 C 48,-60 36,-70 22,-78 C 6,-62 -24,-50 -46,-46 C -60,-36 -70,-16 -68,4 C -66,12 -66,16 -70,22 Z"
+              data-unsure="M -70,22 C -88,28 -98,8 -93,-12 C -104,-30 -100,-58 -85,-74 C -80,-98 -54,-118 -28,-117 C -8,-128 26,-126 44,-114 C 70,-110 88,-88 87,-68 C 101,-50 103,-26 93,-10 C 99,10 88,28 70,22 C 66,16 66,12 68,4 C 72,-10 68,-26 60,-40 C 50,-52 40,-60 28,-68 C 12,-54 -20,-42 -42,-38 C -56,-30 -68,-14 -67,4 C -66,12 -66,16 -70,22 Z"
+              data-upset="M -58,8 C -70,10 -80,-4 -76,-20 C -87,-36 -84,-60 -73,-76 C -66,-98 -44,-114 -18,-116 C 4,-126 40,-124 60,-111 C 86,-104 104,-82 104,-60 C 114,-42 114,-16 103,0 C 106,26 94,46 76,44 C 62,36 66,14 62,-4 C 54,-10 46,-8 42,2 C 38,-10 40,-26 34,-40 C 24,-54 14,-66 0,-76 C -10,-62 -30,-52 -48,-48 C -60,-36 -62,-10 -58,8 Z"/>
+        <g fill="none" stroke-linecap="round">
+          <path stroke="#B2B8C3" stroke-width="3"
+                d="M 22,-80 C 2,-72 -30,-66 -54,-48 C -70,-36 -78,-18 -78,0 M 12,-96 C -20,-96 -56,-84 -76,-58 M 32,-84 C 54,-74 74,-52 80,-28 C 82,-16 82,-8 80,2 M 40,-98 C 58,-92 72,-80 78,-66"
+                data-unsure="M 28,-72 C 6,-62 -28,-58 -52,-42 C -68,-32 -78,-16 -78,0 M 16,-92 C -18,-92 -56,-82 -76,-56 M 38,-76 C 58,-66 74,-48 80,-26 C 82,-16 82,-8 80,2 M 44,-96 C 60,-90 72,-78 78,-64"
+                data-upset="M 0,-78 C -14,-70 -36,-64 -52,-54 C -64,-46 -68,-34 -68,-22 M -6,-96 C -30,-96 -52,-88 -66,-66 M 12,-84 C 40,-76 70,-54 82,-24 C 88,-8 88,6 84,20 M 34,-100 C 58,-94 82,-78 90,-56"/>
+          <path stroke="#F1F3F5" stroke-width="4"
+                d="M 4,-106 C -22,-108 -50,-100 -68,-82 M -4,-80 C -32,-76 -60,-64 -78,-42 M 44,-86 C 62,-76 78,-60 84,-42"
+                data-unsure="M 8,-104 C -20,-106 -50,-100 -68,-82 M 2,-74 C -28,-70 -60,-62 -78,-40 M 50,-80 C 66,-70 78,-58 84,-42"
+                data-upset="M 0,-107 C -20,-108 -44,-102 -58,-88 M -16,-82 C -34,-80 -54,-72 -66,-56 M 30,-88 C 58,-78 82,-58 94,-34"/>
+        </g>
+      </g>
+
+      <!-- each lens moves exactly as the eye behind it does -->
+      <g id="margaret-glasses" fill="#FFFFFF" fill-opacity="0.16" stroke="#5B3A2E" stroke-width="4" stroke-linejoin="round">
+        <g transform="translate(-31 -4) scale(1 1)" data-unsure="translate(-23 5) scale(0.98 1)" data-upset="translate(-44 -4) scale(0.78 1)">
+          <path d="M -29,-19 C -14,-19 6,-18 20,-14 C 25,-11 24,-3 22,5 C 18,17 7,21 -4,21 C -18,20 -25,9 -26,-8 Z"/>
+        </g>
+        <g transform="translate(31 -4) scale(1 1)" data-unsure="translate(38 5) scale(0.95 1)" data-upset="translate(10 -4) scale(0.98 1)">
+          <path d="M 29,-19 C 14,-19 -6,-18 -20,-14 C -25,-11 -24,-3 -22,5 C -18,17 -7,21 4,21 C 18,20 25,9 26,-8 Z"/>
+        </g>
+        <path fill="none" d="M -8,-9 C -4,-14 4,-14 8,-9" data-unsure="M 0,0 C 4,-5 11,-5 15,0" data-upset="M -26,-9 C -23,-14 -17,-14 -13,-9"/>
+      </g>
+    </g>
+  </g>
+  </g>
+  </g>
+
+  <!-- ============ IN FRONT OF HER ============ -->
+  <g id="room-chair-arms">
+    <path d="M 146,606 C 142,566 222,560 226,604 L 232,760 H 148 Z" fill="#397F79"/>
+    <path d="M 158,612 C 156,582 212,578 214,612 L 218,760 H 160 Z" fill="#2E6E6A"/>
+    <path d="M 614,606 C 618,566 538,560 534,604 L 528,760 H 612 Z" fill="#397F79"/>
+    <path d="M 602,612 C 604,582 548,578 546,612 L 542,760 H 600 Z" fill="#2E6E6A"/>
+  </g>
+
+  <g id="room-table">
+    <path d="M 640,664 H 664 V 760 H 640 Z" fill="#6E4A2C"/>
+    <ellipse cx="652" cy="662" rx="112" ry="17" fill="#6E4A2C"/>
+    <ellipse cx="652" cy="655" rx="112" ry="17" fill="#95673F"/>
+    <g id="room-library-books">
+      <rect x="556" y="626" width="104" height="26" rx="2" fill="#B5503F"/>
+      <rect x="660" y="629" width="4" height="20" fill="#F3ECDC"/>
+      <rect x="566" y="600" width="98" height="26" rx="2" fill="#3F6286"/>
+      <path d="M 640,602 V 624 M 634,628 V 650" stroke="#E9C46A" stroke-width="2.5"/>
+      <rect x="576" y="602" width="34" height="22" fill="#FDFBF4"/><rect x="566" y="628" width="34" height="22" fill="#FDFBF4"/>
+      <g font-family="'Courier New', monospace" font-weight="700" font-size="9.5" fill="#17312C" text-anchor="middle">
+        <text x="593" y="612">823</text><text x="593" y="621">WIN</text>
+        <text x="583" y="638">636.8</text><text x="583" y="647">CAT</text>
+      </g>
+    </g>
+    <g id="room-teacup">
+      <ellipse cx="686" cy="660" rx="30" ry="6.5" fill="#E3E7E4"/><ellipse cx="686" cy="658" rx="30" ry="6.5" fill="#FDFDFB"/>
+      <path d="M 704,634 C 720,630 720,650 700,649" stroke="#FDFDFB" stroke-width="4.5" fill="none"/>
+      <path d="M 665,628 H 707 C 707,646 700,657 686,657 C 672,657 665,646 665,628 Z" fill="#FDFDFB"/>
+      <ellipse cx="686" cy="628" rx="21" ry="5" fill="#E8ECE8"/><ellipse cx="686" cy="629" rx="17.5" ry="3.6" fill="#9A5B2C"/>
+      <path d="M 667,640 C 678,645 694,645 705,640" stroke="#3F6286" stroke-width="2.5" fill="none"/>
+    </g>
+  </g>
+
+  <!-- ============ HER DOOR ============ It waits in <defs>, unseen, until margaret.js moves it in front of the room. -->
+  <defs>
+    <svg id="door-picture" viewBox="0 0 760 760" preserveAspectRatio="xMidYMid slice" role="img"
+         aria-label="Margaret's front door. It is green, with a brass knocker. A card says: Margaret. Please knock.">
+      <defs>
+        <linearGradient id="door-brass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#EBCB79"/><stop offset="0.45" stop-color="#C9982F"/><stop offset="1" stop-color="#94691A"/>
+        </linearGradient>
+      </defs>
+      <rect width="760" height="760" fill="#1F4D45"/>
+      <path d="M 320,0 V 344 M 440,0 V 344 M 0,344 H 760 M 0,548 H 760 M 320,548 V 760 M 440,548 V 760" stroke="#1A433C" stroke-width="2"/>
+      <!-- each panel: dark top and left edges, light bottom and right edges, so it looks pressed in, then a raised middle -->
+      <g id="door-panels">
+        <rect x="84" y="56" width="228" height="262" fill="#143831"/><path d="M 84,318 H 312 V 56 L 298,70 V 304 H 98 Z" fill="#33695F"/><rect x="98" y="70" width="200" height="234" fill="#1B463F"/><rect x="118" y="90" width="160" height="194" fill="#24574E"/>
+        <rect x="448" y="56" width="228" height="262" fill="#143831"/><path d="M 448,318 H 676 V 56 L 662,70 V 304 H 462 Z" fill="#33695F"/><rect x="462" y="70" width="200" height="234" fill="#1B463F"/><rect x="482" y="90" width="160" height="194" fill="#24574E"/>
+        <rect x="84" y="574" width="228" height="262" fill="#143831"/><path d="M 312,574 V 836 H 298 V 588 Z" fill="#33695F"/><rect x="98" y="588" width="200" height="234" fill="#1B463F"/><rect x="118" y="608" width="160" height="194" fill="#24574E"/>
+        <rect x="448" y="574" width="228" height="262" fill="#143831"/><path d="M 676,574 V 836 H 662 V 588 Z" fill="#33695F"/><rect x="462" y="588" width="200" height="234" fill="#1B463F"/><rect x="482" y="608" width="160" height="194" fill="#24574E"/>
+      </g>
+      <g id="door-lock">
+        <circle cx="701" cy="449" r="17" fill="#143831"/><circle cx="699" cy="446" r="17" fill="url(#door-brass)"/>
+        <circle cx="699" cy="446" r="10.5" fill="#B68526"/><path d="M 699,440 V 452" stroke="#4A3410" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+      <g id="door-knocker">
+        <circle cx="383" cy="268" r="15" fill="#143831"/><circle cx="380" cy="264" r="15" fill="url(#door-brass)"/>
+        <circle cx="384" cy="126" r="34" fill="#143831"/><circle cx="380" cy="120" r="34" fill="url(#door-brass)"/>
+        <circle cx="380" cy="120" r="25" fill="none" stroke="#94691A" stroke-width="2.5"/>
+        <path id="door-knocker-shadow" d="M 352,132 C 320,190 336,260 384,262 C 432,260 448,190 416,132" fill="none" stroke="#143831" stroke-width="16" stroke-linecap="round"/>
+        <g id="door-knocker-ring">
+          <path d="M 350,126 C 316,184 332,254 380,256 C 428,254 444,184 410,126" fill="none" stroke="#94691A" stroke-width="17" stroke-linecap="round"/>
+          <path d="M 349,125 C 315,183 331,252 379,254 C 427,252 443,183 409,125" fill="none" stroke="#D3A540" stroke-width="12" stroke-linecap="round"/>
+          <path d="M 340,150 C 326,190 334,230 362,246" fill="none" stroke="#F3DD9F" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="380" cy="256" rx="20" ry="14" fill="url(#door-brass)"/>
+          <path d="M 346,120 H 414" stroke="#94691A" stroke-width="15" stroke-linecap="round"/><path d="M 346,118 H 414" stroke="#E3BF66" stroke-width="9" stroke-linecap="round"/>
+        </g>
+        <circle cx="380" cy="118" r="13" fill="url(#door-brass)"/>
+      </g>
+      <g id="door-name-card">
+        <rect x="224" y="374" width="320" height="156" rx="7" fill="#143831"/>
+        <rect x="220" y="368" width="320" height="156" rx="7" fill="url(#door-brass)"/>
+        <rect x="235" y="383" width="290" height="126" fill="#6E4E13"/><rect x="237" y="386" width="286" height="122" fill="#FBF8EC"/>
+        <path d="M 237,412 H 523" stroke="#C4564C" stroke-width="2"/><path d="M 237,460 H 523 M 237,494 H 523" stroke="#B9CDDB" stroke-width="1.5"/>
+        <g fill="#17312C" text-anchor="middle" font-family="'American Typewriter', 'Courier New', monospace">
+          <text x="380" y="454" font-size="43">Margaret</text><text x="380" y="488" font-size="25">Please knock</text>
+        </g>
+        <g fill="#6E4E13"><circle cx="228" cy="446" r="3.6"/><circle cx="532" cy="446" r="3.6"/></g>
+      </g>
+    </svg>
+  </defs>
+</svg>
